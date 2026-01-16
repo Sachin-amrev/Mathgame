@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0e1a">
+    <meta name="description" content="Math Genius - Test your math skills">
+    <title>Math Genius</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Welcome Screen -->
+    <div class="welcome-screen screen" id="welcome-screen">
+        <div class="welcome-header">
+            <div class="app-logo">
+                <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                    <rect width="32" height="32" rx="6" fill="#2196F3" />
+                    <path
+                        d="M10 12H14V10H10V12ZM10 16H14V14H10V16ZM18 12H22V10H18V12ZM18 16H22V14H18V16ZM10 22H14V20H10V22ZM18 22H22V20H18V22Z"
+                        fill="white" />
+                </svg>
+            </div>
+            <h1 class="app-title">Math Genius</h1>
+        </div>
+
+        <div class="welcome-content">
+            <h2 class="welcome-heading">
+                Ready to <span class="highlight">Solve?</span>
+            </h2>
+            <p class="welcome-subtitle">Select your challenge level below</p>
+
+            <div class="difficulty-cards">
+                <button class="difficulty-card" data-difficulty="easy">
+                    <div class="card-content">
+                        <div class="card-info">
+                            <h3 class="card-title">Easy</h3>
+                            <p class="card-description">Basics: + and -</p>
+                        </div>
+                        <div class="card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2L12 22M2 12L22 12" stroke="#2196F3" stroke-width="3"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                    </div>
+                </button>
+
+                <button class="difficulty-card" data-difficulty="medium">
+                    <div class="card-content">
+                        <div class="card-info">
+                            <h3 class="card-title">Medium</h3>
+                            <p class="card-description">Intermediate: × and ÷</p>
+                        </div>
+                        <div class="card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <path d="M18 6L6 18M6 6L18 18" stroke="#2196F3" stroke-width="3"
+                                    stroke-linecap="round" />
+                            </svg>
+                        </div>
+                    </div>
+                </button>
+
+                <button class="difficulty-card" data-difficulty="hard">
+                    <div class="card-content">
+                        <div class="card-info">
+                            <h3 class="card-title">Hard</h3>
+                            <p class="card-description">Advanced: All operations</p>
+                        </div>
+                        <div class="card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="8" stroke="#2196F3" stroke-width="2.5" />
+                                <path d="M12 8V12L15 15" stroke="#2196F3" stroke-width="2.5" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <button class="nav-btn" id="nav-stats">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <rect x="2" y="10" width="4" height="8" fill="currentColor" />
+                    <rect x="8" y="6" width="4" height="12" fill="currentColor" />
+                    <rect x="14" y="2" width="4" height="16" fill="currentColor" />
+                </svg>
+                <span>STATS</span>
+            </button>
+            <button class="nav-btn" id="nav-settings">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path
+                        d="M10 6.5C8.067 6.5 6.5 8.067 6.5 10C6.5 11.933 8.067 13.5 10 13.5C11.933 13.5 13.5 11.933 13.5 10C13.5 8.067 11.933 6.5 10 6.5Z"
+                        stroke="currentColor" stroke-width="1.5" />
+                    <path d="M10 2V4M10 16V18M4 10H2M18 10H16M15.5 4.5L14 6M6 14L4.5 15.5M15.5 15.5L14 14M6 6L4.5 4.5"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+                <span>SETUP</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Screen -->
+    <div class="game-screen screen" id="game-screen">
+        <div class="game-header">
+            <button class="close-btn" id="close-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </button>
+            <div class="game-title-section">
+                <h2 class="game-title">Math Rush</h2>
+                <p class="game-level" id="game-level">LEVEL 1</p>
+            </div>
+            <div class="score-section">
+                <p class="score-label">SCORE</p>
+                <p class="score-value" id="score">0</p>
+            </div>
+        </div>
+
+        <div class="timer-section">
+            <div class="timer-info">
+                <p class="timer-label">TIME REMAINING</p>
+                <div class="timer-display">
+                    <span class="timer-number" id="timer">30</span>
+                    <span class="timer-unit">sec</span>
+                </div>
+            </div>
+            <div class="timer-circle">
+                <svg width="60" height="60" viewBox="0 0 60 60">
+                    <circle cx="30" cy="30" r="26" stroke="#1a1f2e" stroke-width="4" fill="none" />
+                    <circle id="timer-progress" cx="30" cy="30" r="26" stroke="#2196F3" stroke-width="4" fill="none"
+                        stroke-dasharray="163.36" stroke-dashoffset="0" transform="rotate(-90 30 30)"
+                        stroke-linecap="round" />
+                </svg>
+                <div class="timer-icon">⏱️</div>
+            </div>
+        </div>
+
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+
+        <div class="question-section">
+            <h1 class="question-display" id="question">24 × 3 = ?</h1>
+            <p class="question-hint">Solve for the unknown</p>
+        </div>
+
+        <div class="input-section">
+            <div class="answer-input-wrapper">
+                <input type="number" id="answer-input" class="answer-input" placeholder="Enter answer"
+                    autocomplete="off" inputmode="numeric">
+                <button class="input-icon-btn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <rect x="2" y="2" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.5" />
+                        <path
+                            d="M6 6H8V8H6V6ZM6 10H8V12H6V10ZM10 6H12V8H10V6ZM10 10H12V12H10V10ZM14 6H16V8H14V6ZM14 10H16V12H14V10Z"
+                            fill="currentColor" />
+                    </svg>
+                </button>
+            </div>
+            <button class="submit-btn" id="submit-btn">
+                <span>SUBMIT ANSWER</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M4 10H16M16 10L11 5M16 10L11 15" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="game-stats">
+            <div class="stat-item">
+                <span class="stat-icon">🔥</span>
+                <span class="stat-value" id="streak">0 Streak</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-icon">⭐</span>
+                <span class="stat-value" id="xp">+0 XP</span>
+            </div>
+        </div>
+
+        <div class="feedback-overlay" id="feedback-overlay">
+            <div class="feedback-content" id="feedback-content"></div>
+        </div>
+    </div>
+
+    <!-- Session Results Screen -->
+    <div class="results-screen screen" id="results-screen">
+        <div class="results-header">
+            <button class="close-btn" id="results-close-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </button>
+            <h2 class="results-title">Session Results</h2>
+        </div>
+
+        <div class="results-content">
+            <h1 class="results-game-over">GAME OVER</h1>
+            <div class="new-high-score-badge" id="high-score-badge">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                    <circle cx="8" cy="8" r="6" fill="currentColor" />
+                </svg>
+                <span>NEW HIGH SCORE</span>
+            </div>
+
+            <p class="motivation-message" id="motivation-message">Keep going! 🚀</p>
+
+            <div class="results-card">
+                <div class="results-gradient"></div>
+                <div class="results-main-score">
+                    <p class="results-label">FINAL SCORE</p>
+                    <h2 class="results-score-number" id="results-score">0</h2>
+                </div>
+                <div class="results-comparison">
+                    <div class="comparison-item">
+                        <p class="comparison-label">PREVIOUS BEST</p>
+                        <p class="comparison-value" id="previous-best">0</p>
+                    </div>
+                    <div class="comparison-item">
+                        <p class="comparison-label">GLOBAL RANK</p>
+                        <p class="comparison-value" id="global-rank">#--</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-stats-grid">
+                <div class="stat-card">
+                    <div class="stat-card-icon">✓</div>
+                    <div class="stat-card-content">
+                        <p class="stat-card-label">SOLVED</p>
+                        <p class="stat-card-value" id="solved-count">0</p>
+                        <p class="stat-card-sub" id="solved-avg">+0 vs avg</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-icon">✓</div>
+                    <div class="stat-card-content">
+                        <p class="stat-card-label">ACCURACY</p>
+                        <p class="stat-card-value" id="accuracy">0%</p>
+                        <p class="stat-card-sub" id="perfect-streak">Perfect Streak: 0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-details">
+                <div class="detail-row">
+                    <div class="detail-icon">⏱️</div>
+                    <span class="detail-label">Avg. Time per problem</span>
+                    <span class="detail-value" id="avg-time">0s</span>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-icon">🎯</div>
+                    <span class="detail-label">Hardest Topic</span>
+                    <span class="detail-value" id="hardest-topic">--</span>
+                </div>
+            </div>
+
+            <button class="play-again-btn" id="play-again-btn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                    <path d="M4 10L8 6M4 10L8 14M4 10H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                <span>Play Again</span>
+            </button>
+
+            <div class="results-actions">
+                <button class="action-btn" id="share-btn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path
+                            d="M14 7L16 5M16 5L14 3M16 5H10C7.79086 5 6 6.79086 6 9V10M6 13L4 15M4 15L6 17M4 15H10C12.2091 15 14 13.2091 14 11V10"
+                            stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                    <span>Share</span>
+                </button>
+                <button class="action-btn" id="menu-btn">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M3 10H17M3 5H17M3 15H17" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" />
+                    </svg>
+                    <span>Menu</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Screen -->
+    <div class="leaderboard-screen screen" id="leaderboard-screen">
+        <div class="screen-header">
+            <button class="back-btn-icon" id="leaderboard-back-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+            <h2 class="screen-title">Leaderboard</h2>
+            <button class="share-btn-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path
+                        d="M14 7L16 5M16 5L14 3M16 5H10C7.79086 5 6 6.79086 6 9V10M6 13L4 15M4 15L6 17M4 15H10C12.2091 15 14 13.2091 14 11V10"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="leaderboard-tabs">
+            <button class="tab-btn active" data-tab="global">Global</button>
+            <button class="tab-btn" data-tab="friends">Friends</button>
+        </div>
+
+        <div class="leaderboard-list" id="leaderboard-list">
+            <!-- Leaderboard items will be inserted here -->
+        </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div class="settings-screen screen" id="settings-screen">
+        <div class="screen-header">
+            <button class="back-btn-icon" id="settings-back-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+            <h2 class="screen-title">Settings</h2>
+            <div style="width: 24px;"></div>
+        </div>
+
+        <div class="settings-content">
+            <div class="settings-section">
+                <h3 class="settings-section-title">PREFERENCES</h3>
+                <div class="settings-list">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">🔊</div>
+                            <span class="setting-label">Sound Effects</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="sound-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">🎵</div>
+                            <span class="setting-label">Background Music</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="music-toggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">📳</div>
+                            <span class="setting-label">Haptic Feedback</span>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="haptic-toggle" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3 class="settings-section-title">DIFFICULTY DEFAULT</h3>
+                <div class="difficulty-selector">
+                    <button class="difficulty-option active" data-default="easy">Easy</button>
+                    <button class="difficulty-option" data-default="medium">Medium</button>
+                    <button class="difficulty-option" data-default="hard">Hard</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-list">
+                    <button class="setting-action-item danger">
+                        <div class="setting-info">
+                            <div class="setting-icon">🗑️</div>
+                            <span class="setting-label">Clear High Scores</span>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7 10L13 10M13 10L10 7M13 10L10 13" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                    <button class="setting-action-item">
+                        <div class="setting-info">
+                            <div class="setting-icon">ℹ️</div>
+                            <span class="setting-label">About the Game</span>
+                        </div>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                            <path d="M7 10L13 10M13 10L10 7M13 10L10 13" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <p class="version-text">Version 1.4.2 (2024)</p>
+        </div>
+
+        <div class="app-bottom-nav">
+            <button class="app-nav-btn" data-nav="home">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path
+                        d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>HOME</span>
+            </button>
+            <button class="app-nav-btn" data-nav="rankings">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="13" width="6" height="9" stroke="currentColor" stroke-width="2" />
+                    <rect x="13" y="8" width="6" height="14" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span>RANKINGS</span>
+            </button>
+            <button class="app-nav-btn" data-nav="history">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+                    <path d="M12 7V12L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span>HISTORY</span>
+            </button>
+            <button class="app-nav-btn active" data-nav="settings">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+                    <path
+                        d="M12 1V4M12 20V23M4.22 4.22L6.34 6.34M17.66 17.66L19.78 19.78M1 12H4M20 12H23M4.22 19.78L6.34 17.66M17.66 6.34L19.78 4.22"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span>SETTINGS</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Achievements Screen -->
+    <div class="achievements-screen screen" id="achievements-screen">
+        <div class="screen-header">
+            <button class="back-btn-icon" id="achievements-back-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </button>
+            <h2 class="screen-title">Achievements</h2>
+            <button class="info-btn-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+                    <path d="M12 16V12M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="achievements-progress">
+            <div class="progress-header">
+                <span class="progress-label">TOTAL PROGRESS</span>
+                <span class="progress-count" id="achievement-count">0 / 9 (0%)</span>
+            </div>
+            <div class="progress-bar-full">
+                <div class="progress-bar-fill" id="achievement-progress" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="achievements-grid" id="achievements-grid">
+            <!-- Achievement items will be inserted here -->
+        </div>
+
+        <div class="app-bottom-nav">
+            <button class="app-nav-btn" data-nav="home">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path
+                        d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>HOME</span>
+            </button>
+            <button class="app-nav-btn active" data-nav="awards">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path
+                        d="M12 15L8 18V7C8 6.46957 8.21071 5.96086 8.58579 5.58579C8.96086 5.21071 9.46957 5 10 5H14C14.5304 5 15.0391 5.21071 15.4142 5.58579C15.7893 5.96086 16 6.46957 16 7V18L12 15Z"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>AWARDS</span>
+            </button>
+            <button class="app-nav-btn" data-nav="rankings">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="13" width="6" height="9" stroke="currentColor" stroke-width="2" />
+                    <rect x="13" y="8" width="6" height="14" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span>RANKINGS</span>
+            </button>
+            <button class="app-nav-btn" data-nav="settings">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+                    <path
+                        d="M12 1V4M12 20V23M4.22 4.22L6.34 6.34M17.66 17.66L19.78 19.78M1 12H4M20 12H23M4.22 19.78L6.34 17.66M17.66 6.34L19.78 4.22"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span>SETTINGS</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
